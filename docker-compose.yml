@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15
+    container_name: oli-postgres
+    environment:
+      POSTGRES_DB: olientregas
+      POSTGRES_USER: oli
+      POSTGRES_PASSWORD: oli123
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
